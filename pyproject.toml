@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inbox-action-extractor"
+version = "0.1.0"
+description = "Turn a messy email or chat thread into a clean action-item list (Markdown + CSV)."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+inbox-action-extractor = "inbox_action_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

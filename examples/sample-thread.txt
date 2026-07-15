@@ -1,0 +1,12 @@
+From: Alice
+To: Bob, Team
+Subject: Launch prep
+
+Hey team,
+
+Bob, can you send the updated pricing sheet to finance by Wednesday?
+Also, someone needs to review the landing page copy before we go live Friday.
+I'll handle the press release myself, no deadline on that one yet.
+
+Thanks,
+Alice

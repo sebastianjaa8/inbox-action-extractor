@@ -1,0 +1,4 @@
+# Core library has no required runtime dependencies.
+# Install ONE of these depending on which provider you use:
+# anthropic>=0.40
+# openai>=1.50
