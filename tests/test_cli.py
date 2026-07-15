@@ -49,3 +49,18 @@ def test_run_reports_provider_error_cleanly(tmp_path, monkeypatch, capsys):
 
     assert exit_code == 1
     assert "No LLM provider configured" in capsys.readouterr().err
+
+
+def test_run_reports_sdk_errors_cleanly_instead_of_a_traceback(tmp_path, monkeypatch, capsys):
+    def boom(thread_text, provider=None):
+        raise ConnectionError("invalid x-api-key")
+
+    monkeypatch.setattr(cli.llm, "extract_action_items", boom)
+
+    input_path = tmp_path / "thread.txt"
+    input_path.write_text("Please send the report.", encoding="utf-8")
+
+    exit_code = cli.run([str(input_path)])
+
+    assert exit_code == 1
+    assert "LLM call failed" in capsys.readouterr().err

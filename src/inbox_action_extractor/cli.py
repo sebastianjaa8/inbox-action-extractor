@@ -52,6 +52,9 @@ def run(argv: Optional[List[str]] = None) -> int:
     except ValueError as exc:
         print(f"error: could not parse model response: {exc}", file=sys.stderr)
         return 1
+    except Exception as exc:  # provider SDK errors (auth, network, rate limit, etc.)
+        print(f"error: LLM call failed: {exc}", file=sys.stderr)
+        return 1
 
     write_outputs(items, args.out_md, args.out_csv)
     print(f"Wrote {len(items)} action item(s) to {args.out_md} and {args.out_csv}")
